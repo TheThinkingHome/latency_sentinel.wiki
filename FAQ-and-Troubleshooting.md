@@ -22,7 +22,7 @@ Python, which Home Assistant runs on, stops now and then to tidy up memory it no
 
 ### 4. My Command Line Sensors Stall Every Hour. Why?
 
-Look for a backup at the same time on the **Stalls** tab. Starting a command can slow down a lot while Home Assistant writes a backup. If the stalls only come while a backup runs, back up less often or at a quiet time.
+Look for "during a backup" beside those stalls on the **Stalls** tab. Starting a command can slow down a lot while Home Assistant writes a backup. If the stalls only come during backups, back up less often or at a quiet time, or run the sensor from an automation outside backup hours.
 
 ### 5. A Device Reads "Not Timed". Is Something Wrong?
 
