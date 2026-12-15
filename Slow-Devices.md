@@ -14,11 +14,11 @@ A device Device Sentinel doesn't time reads **Not timed**. You still see how lon
 
 Press a device to see its commands, newest first:
 
-- **Sent By:** "A person", or the automation or script by name. An automation's name opens its trace.
+- **Sent By:** "A person", or the automation or script by name, with the step that sent it, such as "at action/1 light.turn_on". An automation's name opens its trace.
 - **The action,** such as `light.turn_on` or `fan.set_percentage`.
 - **A bar** split into Home Assistant's own part, any stall that held it, and the device's own time, with its usual time marked.
 
-When the device's part is long and Home Assistant's is short, the slowness is in the device or its network, not Home Assistant. A command answered more than 5 seconds later is marked "may include a press on the switch", since someone may have pressed it by hand.
+When the device's part is long and Home Assistant's is short, the slowness is in the device or its network, not Home Assistant. A command answered more than 5 seconds later is marked "may include a press on the switch", since someone may have pressed it by hand. A command sent while [Device Sentinel](Working-With-Device-Sentinel) said the device had stopped reporting says so: the device couldn't answer, whatever Home Assistant did.
 
 ## Commands Not Timed
 
@@ -26,7 +26,7 @@ A command that found the device already as asked, such as a light already on tol
 
 ## Held Commands on the Stalls Tab
 
-A command Home Assistant held for half a second or more is also listed on the **Stalls** tab, with who sent it and the stall that held it. If a person was waiting for it, it is marked "felt at a switch" from a quarter of a second, or "felt everywhere" from a second.
+A command Home Assistant held for half a second or more is also listed on the **Stalls** tab, with who sent it, the step that sent it, and the stall that held it. If a person was waiting for it, it is marked "felt at a switch" from a quarter of a second, or "felt everywhere" from a second.
 
 ## What Isn't Listed
 
