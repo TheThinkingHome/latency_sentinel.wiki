@@ -28,7 +28,7 @@ Each stall says, in plain words, what the integration was doing:
 
 Where it can, the stall also names what it was working on, such as "on Garage temperature", so you know which sensor or action to look at. It reads only names, never commands or settings, which can hold a password.
 
-Backups, restarts, reloads and updates are listed among the stalls, so a stall during one is easy to spot.
+Backups, restarts, reloads and updates are listed among the stalls, so a stall during one is easy to spot. A stall that came while one of Home Assistant's own backups ran is marked "during a backup": a backup reads the whole disk, so anything that waits on the disk slows down.
 
 ## Details
 
