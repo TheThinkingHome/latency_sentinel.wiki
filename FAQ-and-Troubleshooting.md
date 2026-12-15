@@ -1,0 +1,39 @@
+Quick answers to common questions.
+
+1. [Is Latency Sentinel Slowing My House Down?](#1-is-latency-sentinel-slowing-my-house-down)
+2. [Why So Many Stalls After a Restart?](#2-why-so-many-stalls-after-a-restart)
+3. [What Is "Clearing Out Memory"?](#3-what-is-clearing-out-memory)
+4. [My Command Line Sensors Stall Every Hour. Why?](#4-my-command-line-sensors-stall-every-hour-why)
+5. [A Device Reads "Not Timed". Is Something Wrong?](#5-a-device-reads-not-timed-is-something-wrong)
+6. [The Dashboard Didn't Show What I Just Did](#6-the-dashboard-didnt-show-what-i-just-did)
+7. [Why Doesn't It Send Notifications?](#7-why-doesnt-it-send-notifications)
+
+### 1. Is Latency Sentinel Slowing My House Down?
+
+No. It measures its own processor time and keeps within the [budget](Processor-Budget) you set, 20 seconds an hour by default. A typical house uses about 7. The "Own processor time per hour" sensor shows yours.
+
+### 2. Why So Many Stalls After a Restart?
+
+Every Home Assistant is busy for a minute or two after it starts, loading integrations and reading their first data. Those stalls are counted apart, so they don't hide the rest of the day.
+
+### 3. What Is "Clearing Out Memory"?
+
+Python, which Home Assistant runs on, stops now and then to tidy up memory it no longer needs. Short ones are normal. Long ones that come often can mean an integration is holding on to a lot of data.
+
+### 4. My Command Line Sensors Stall Every Hour. Why?
+
+Look for a backup at the same time on the **Stalls** tab. Starting a command can slow down a lot while Home Assistant writes a backup. If the stalls only come while a backup runs, back up less often or at a quiet time.
+
+### 5. A Device Reads "Not Timed". Is Something Wrong?
+
+No. The device's own time comes from [Device Sentinel](Working-With-Device-Sentinel). "Not timed" means it doesn't time that device, or that command found the device already as asked. Home Assistant's part is still shown.
+
+### 6. The Dashboard Didn't Show What I Just Did
+
+The page doesn't change while you read it. Press **Refresh**, or press it twice to keep the page **Live**. See [The Dashboard](The-Dashboard).
+
+### 7. Why Doesn't It Send Notifications?
+
+It is built to keep a record you look up when something feels slow, not to interrupt you. The [sensors](The-Sensors) let you build your own alert if you want one.
+
+Still stuck? [Report an issue](https://github.com/TheThinkingHome/latency_sentinel/issues). See [The Diagnostics Download](The-Diagnostics-Download) for what to include.
