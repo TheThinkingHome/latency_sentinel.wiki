@@ -1,0 +1,22 @@
+Latency Sentinel keeps its record on disk, so a restart doesn't erase the clues.
+
+## What Is Kept, and for How Long
+
+- **14 days:** every stall in full, every automation run, every command to a device and every answer from [Device Sentinel](Working-With-Device-Sentinel), and what happened in Home Assistant (restarts, reloads, updates, backups).
+- **A year:** each day's totals, such as how long Home Assistant was held up and by which integrations.
+
+The dashboard steps back day by day through the 14 days, or shows the last 24 hours, 7 days or 14 days at once.
+
+## How Often It Writes
+
+**Storage Write Interval** is how long new stalls are held in memory before they are written to disk: 5 minutes by default, from 1 to 20. A longer interval writes less often, which suits slower hardware or a system that runs from an SD card. A power cut loses only what happened since the last write.
+
+To change it, go to **Settings > Devices & services > Latency Sentinel > Configure**.
+
+## Where It Lives
+
+In a `latency_sentinel` folder inside your Home Assistant configuration folder, apart from Home Assistant's own history. Fourteen busy days take a few megabytes.
+
+## After a Restart
+
+Everything kept comes back. Today's counts carry on from where they were, so a restart in the middle of the day doesn't start the day again.
