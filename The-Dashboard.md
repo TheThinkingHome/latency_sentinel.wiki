@@ -1,0 +1,29 @@
+The dashboard shows everything Latency Sentinel has found. Open **Latency Sentinel** in the sidebar. Only administrators see it.
+
+## Choose the Time
+
+The row under the tabs chooses what you look at. **Back** and **Forward** step a day at a time through the last 14 days, and **Today** brings you back. The period chip shows one day, or the last 24 hours, 7 days or 14 days. Every tab uses the time you chose.
+
+## The Tabs
+
+- **Stalls:** each time Home Assistant stopped answering, with why, and what else happened in between. See [Stalls and Why They Happen](Stalls-and-Why-They-Happen).
+- **Causes:** each cause's share of the time Home Assistant was held up, so the biggest culprit is at the top.
+- **When:** the day hour by hour, so a slowdown that comes at the same time each day stands out.
+- **Automations:** each automation's runs, the ones held up, and what held them. See [Late Automations](Late-Automations).
+- **Devices:** every device that got a command, and how long each took. See [Slow Devices](Slow-Devices).
+- **Details:** one stall in full, down to what was running at the time.
+
+## Refresh and Live
+
+The page doesn't change while you read it. When Latency Sentinel has kept something new, the button at the top changes to **Refresh: new data**. Press it to read the new figures.
+
+**To watch as it happens, press Refresh twice, quickly.** The button changes to **Live**, with a green dot, and the page reads the new figures by itself as they come, every 5 seconds at most. Press **Live** once to stop.
+
+Live is handy when you're testing: press a switch, run an automation, and see it arrive. It is always off when you open the page, and it switches off when you step back to an earlier day, since a past day doesn't change.
+
+## At the Top
+
+- **Monitoring** and **Automation Timing** say whether it is watching, and how closely. See [The Monitoring Switch](The-Monitoring-Switch).
+- **Latency Sentinel's Own Cost** shows how much of its [processor budget](Processor-Budget) it is using.
+
+Times follow your own Home Assistant profile: a 12-hour or 24-hour clock, and your date order. The time zone is always Home Assistant's own.
