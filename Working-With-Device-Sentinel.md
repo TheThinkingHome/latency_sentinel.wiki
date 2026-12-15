@@ -11,6 +11,12 @@ On the [Devices](Slow-Devices) tab, each command's bar shows both parts side by 
 
 Device Sentinel 0.31.6 or later is needed. Without it, the Devices tab still lists every device that got a command, with Home Assistant's part, and the device's own time reads "Not timed". The tab says so and links to Device Sentinel.
 
+## When a Device Has Stopped Reporting
+
+A light that has stopped reporting can't answer a command, no matter how fast Home Assistant sent it. So when Device Sentinel says a device has stopped reporting, Latency Sentinel shows it beside the device on the Devices tab, for example "stopped reporting since 14:05", and marks each command sent to it meanwhile. A device with a low battery or a weak signal still reports, so it's shown beside the device but not on its commands.
+
+When a bridge, hub or network goes down, the Stalls list shows it, "Zigbee2MQTT bridge down, 12 devices", and when it comes back. With Device Sentinel 0.31.11 or later, each command sent to a device that lost its bridge says so too.
+
 ## Which Devices Device Sentinel Times
 
 The devices it watches and can time, such as Zigbee2MQTT, Tasmota and Motion Blinds devices. A device it doesn't time is still listed, with "Not timed" for its own time.
