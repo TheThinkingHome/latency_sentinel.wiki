@@ -1,0 +1,28 @@
+The **Automations** tab shows how long each automation and script took, and which ones were held up.
+
+## The List
+
+Each automation is listed with its runs in the period, how many were held up, how many held others up, its usual time and its slowest. A script an automation called is listed under its own name, with which automation called it.
+
+Times leave out any delay or wait you wrote into the automation on purpose. A five-minute delay before the hall light turns off doesn't make the automation slow.
+
+## A Run Held Up
+
+Below the list, **Held-Up and Holding Runs** lists each run that a stall touched, newest first. Press a run to open it:
+
+- **Its stages:** conditions, actions, and any time it was waiting on purpose.
+- **Its slowest steps,** named as Home Assistant's trace names them.
+- **Set off by:** what triggered it, in Home Assistant's own words, such as `state of binary_sensor.hall_motion`.
+- **Held By:** each stall that held it, with whose it was, what it was working on, why, how many seconds, and the step the automation was on. Holds shorter than a hundredth of a second are left out.
+
+## Held Up, or Holding Up
+
+A run can be held up by something else, such as an integration reading a large feed. Or the automation's own step can hold up everything else, such as a template that takes a second to render. The run says which. When an automation's own step is the cause, the fix is in the automation.
+
+## Felt or Not
+
+A run set off by a person or a device, such as a motion sensor, a button or a door, was something someone was waiting for. When a stall held it for a quarter of a second or more, it is marked "felt at a switch", and from a second "felt everywhere". A run set off by a clock or by Home Assistant starting isn't marked, because nobody was waiting.
+
+## Open the Trace
+
+Press an automation's name to open its trace in Home Assistant, where you can see each step in full. Home Assistant keeps only a few traces for each automation, so an older run may have none left.
