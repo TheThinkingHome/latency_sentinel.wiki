@@ -2,7 +2,7 @@ Quick answers to common questions.
 
 1. [Is Latency Sentinel Slowing My House Down?](#1-is-latency-sentinel-slowing-my-house-down)
 2. [Why So Many Stalls After a Restart?](#2-why-so-many-stalls-after-a-restart)
-3. [What Is "Clearing Out Memory"?](#3-what-is-clearing-out-memory)
+3. [What Is "Garbage Collection"?](#3-what-is-garbage-collection)
 4. [My Command Line Sensors Stall Every Hour. Why?](#4-my-command-line-sensors-stall-every-hour-why)
 5. [A Device Reads "Not Timed". Is Something Wrong?](#5-a-device-reads-not-timed-is-something-wrong)
 6. [The Dashboard Didn't Show What I Just Did](#6-the-dashboard-didnt-show-what-i-just-did)
@@ -16,9 +16,9 @@ No. It measures its own processor time and keeps within the [budget](Processor-B
 
 Every Home Assistant is busy for a minute or two after it starts, loading integrations and reading their first data. Those stalls are counted apart, so they don't hide the rest of the day.
 
-### 3. What Is "Clearing Out Memory"?
+### 3. What Is "Garbage Collection"?
 
-Python, which Home Assistant runs on, stops now and then to tidy up memory it no longer needs. Short ones are normal. Long ones that come often can mean an integration is holding on to a lot of data.
+Python, which Home Assistant runs on, stops now and then to clear out memory it no longer needs, and all of Home Assistant waits until it's done. That's garbage collection. Short ones are normal. Long ones that come often can mean an integration is holding on to a lot of data.
 
 ### 4. My Command Line Sensors Stall Every Hour. Why?
 
