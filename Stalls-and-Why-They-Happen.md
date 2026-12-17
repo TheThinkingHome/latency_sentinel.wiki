@@ -23,7 +23,6 @@ Each stall says, in plain words, what the integration was doing:
 - **saving its data**
 - **sending updates to open dashboards**
 - **loading code:** often just after an update.
-- **clearing out memory:** Python tidying up, which every Home Assistant does from time to time.
 - **many things waiting at once:** work piling up faster than Home Assistant can get through it.
 
 Where it can, the stall also names what it was working on, such as "on Garage temperature", so you know which sensor or action to look at. It reads only names, never commands or settings, which can hold a password.
