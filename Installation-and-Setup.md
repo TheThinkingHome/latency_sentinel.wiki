@@ -24,4 +24,4 @@ Latency Sentinel sees Home Assistant's side of every command. [Device Sentinel](
 
 ## Settings
 
-The defaults suit most houses. If you want to change them, open **Settings > Devices & services > Latency Sentinel > Configure**. See [Processor Budget](Processor-Budget) and [How Long History Is Kept](How-Long-History-Is-Kept).
+The defaults suit most houses. If you want to change them, open the Latency Sentinel page in the sidebar and select **⋮** then **Settings**, or use **Settings > Devices & services > Latency Sentinel > Configure**. See [Processor Budget](Processor-Budget) and [How Long History Is Kept](How-Long-History-Is-Kept).
