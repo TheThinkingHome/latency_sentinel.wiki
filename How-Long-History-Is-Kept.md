@@ -11,7 +11,7 @@ The dashboard steps back day by day through the 14 days, or shows the last 24 ho
 
 **Storage Write Interval** is how long new stalls are held in memory before they are written to disk: 5 minutes by default, from 1 to 20. A longer interval writes less often, which suits slower hardware or a system that runs from an SD card. A power cut loses only what happened since the last write.
 
-To change it, go to **Settings > Devices & services > Latency Sentinel > Configure**.
+To change it, open the Latency Sentinel page in the sidebar, select **⋮** then **Settings**, and open **Storage**. It is also under **Settings > Devices & services > Latency Sentinel > Configure**.
 
 ## Where It Lives
 
