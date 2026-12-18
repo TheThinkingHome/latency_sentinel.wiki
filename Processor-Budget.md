@@ -14,8 +14,10 @@ If Latency Sentinel uses more than the budget, it watches in less detail, one st
 
 ## Changing It
 
-1. Go to **Settings > Devices & services > Latency Sentinel**.
-2. Select **Configure**.
-3. Move **Processor Time Budget**, tick what to keep at full detail, and select **Submit**.
+1. Open the Latency Sentinel page in the sidebar.
+2. Select **⋮**, then **Settings**, and open **Processor Budget**.
+3. Change **Processor Time Budget**, tick what to keep at full detail, and select **Save**.
+
+The same settings are under **Settings > Devices & services > Latency Sentinel > Configure**.
 
 On slow hardware, such as a small single-board computer, a larger budget keeps more detail. On a busy server, the default is plenty.
