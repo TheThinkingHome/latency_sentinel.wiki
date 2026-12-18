@@ -25,5 +25,6 @@ Live is handy when you're testing: press a switch, run an automation, and see it
 
 - **Monitoring** and **Automation Timing** say whether it is watching, and how closely. See [The Monitoring Switch](The-Monitoring-Switch).
 - **Latency Sentinel's Own Cost** shows how much of its [processor budget](Processor-Budget) it is using.
+- **⋮ then Settings** opens its settings on the page: how often it writes to disk and its processor budget. Open a heading, change what you want, and select **Save**.
 
-Times follow your own Home Assistant profile: a 12-hour or 24-hour clock, and your date order. The time zone is always Home Assistant's own.
+Times use your own Home Assistant profile: a 12-hour or 24-hour clock, and your date order. The time zone is always Home Assistant's own.
