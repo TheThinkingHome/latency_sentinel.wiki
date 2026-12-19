@@ -25,7 +25,7 @@ A run set off by a person or a device, such as a motion sensor, a button or a do
 
 ## An Automation Is Missing
 
-An automation you wrote in YAML, in `automations.yaml` or in a package, needs an `id` line. Without one, Home Assistant keeps no trace of its runs, so Latency Sentinel can't time it and it is missing from the list. Its commands show no automation as their sender. The **Automations** tab names each one: "2 automations can't be timed because they have no id".
+An automation you wrote in YAML, in `automations.yaml` or in a package, needs an `id` line. Without one, Home Assistant keeps no trace of its runs, so Latency Sentinel can't time it and it is missing from the list. Its commands still name it as their sender on the **Devices** tab, with "no step, because the automation has no id". The **Automations** tab names each one: "2 automations can't be timed because they have no id".
 
 Automations made in Home Assistant's automation editor always have an id. Scripts don't need one.
 
