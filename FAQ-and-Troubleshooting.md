@@ -33,9 +33,9 @@ No. The device's own time comes from [Device Sentinel](Working-With-Device-Senti
 
 The page doesn't change while you read it. Press **Refresh**, or press it twice to keep the page **Live**. See [The Dashboard](The-Dashboard).
 
-### 7. Why Doesn't It Send Notifications?
+### 7. Can It Tell Me When Something Is Slow?
 
-It is built to keep a record you look up when something feels slow, not to interrupt you. The [sensors](The-Sensors) let you build your own alert if you want one.
+Yes. On the **Alerts** tab, tick **On** and the kinds you want, and Latency Sentinel fires an event your automations can use. Each device and automation is judged against its own usual time. See [Alerts](Alerts).
 
 ### 8. An Automation Is Missing From the Automations Tab
 
