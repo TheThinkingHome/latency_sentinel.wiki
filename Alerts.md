@@ -1,10 +1,11 @@
-Latency Sentinel can tell your automations the moment something in your house is slower than usual. A light that normally answers in a fifth of a second and takes four seconds fires an event, and an automation can flash a light, send you a message or write it in a log.
+Latency Sentinel can tell you, or your automations, the moment something in your house is slower than usual. A light that normally answers in a fifth of a second and takes four seconds can be spoken on your voice assistant, or fire an event an automation can use to flash a light or send you a message.
 
 ## Turn Alerts On
 
 1. Open **Latency Sentinel** in the sidebar and choose the **Alerts** tab.
 2. Tick **On** at the top.
-3. Tick **Event** beside each kind you want.
+3. Tick **Event**, **Voice** or both beside each kind you want.
+4. For voice, tick each voice assistant or speaker under **Speak On**.
 
 Everything starts off. Alerts are held back while Home Assistant restarts or makes a backup, since both make everything wait for a moment. Untick those boxes at the top to hear about them anyway. Quiet hours are for voice only: an automation can keep its own.
 
@@ -14,7 +15,7 @@ Everything starts off. Alerts are held back while Home Assistant restarts or mak
 - **Command Latency:** Home Assistant held a command before it went out.
 - **Combined Latency:** the two together. Needs Device Sentinel.
 - **Home Assistant Latency:** Home Assistant froze, and everything waited.
-- **Automations & Scripts Delayed:** an automation or script took longer than usual.
+- **Automations & Scripts Delayed:** an automation or script took longer than its usual time.
 - **Automations & Scripts Delaying Others:** one of its steps froze Home Assistant.
 - **Slow Updates:** an integration's updates turned slow, and again when they're back to their usual pace.
 
@@ -31,6 +32,17 @@ For the other kinds, the box is a number of seconds, because no wait at all is n
 ## See What It Would Cost
 
 The **Yesterday** column shows how many times each kind would have fired yesterday with your settings, and it updates as you change them. Select the count to see which devices or automations stood out, with their times.
+
+## Hear Them Spoken
+
+Each alert is said in a short sentence, such as "Sink Lights took 9.4 seconds." or "Home Assistant froze for 3.1 seconds, caused by Philips Hue."
+
+- **Voice assistants** speak it as an announcement.
+- **Other speakers** say it with the engine you pick under **Speak With**. With no engine set up, only voice assistants speak.
+- **Quiet Hours** keep voice quiet overnight, 22:00 to 07:00 to begin with. Events still fire.
+- **Speak each kind at most once every** sets a pause after each spoken alert. At 0, every one is spoken. When one is held back, the next adds "And 2 more since."
+
+A voice assistant can take several seconds to speak. Latency Sentinel never alerts on its own announcements, so one alert can't set off another.
 
 ## Use the Events
 
