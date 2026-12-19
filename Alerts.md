@@ -6,6 +6,7 @@ Latency Sentinel can tell you, or your automations, the moment something in your
 2. Tick **On** at the top.
 3. Tick **Event**, **Voice** or both beside each kind you want.
 4. For voice, tick each voice assistant or speaker under **Speak On**.
+5. Press **Send Test Alert** to hear it. It speaks on each speaker you ticked, even with **On** unticked or in the quiet hours, and says which speakers spoke. It also fires `latency_sentinel_test`, so you can check an automation without waiting for something slow.
 
 Everything starts off. Alerts are held back while Home Assistant restarts or makes a backup, since both make everything wait for a moment. Untick those boxes at the top to hear about them anyway. Quiet hours are for voice only: an automation can keep its own.
 
@@ -31,7 +32,7 @@ For the other kinds, the box is a number of seconds, because no wait at all is n
 
 ## See What It Would Cost
 
-The **Yesterday** column shows how many times each kind would have fired yesterday with your settings, and it updates as you change them. Select the count to see which devices or automations stood out, with their times.
+The **Yesterday** column shows how many times each kind would have fired yesterday with your settings, out of how many were judged, such as "5 of 194 as events". It updates as you change them. The spoken count leaves out anything that fell in your quiet hours. Select the count to see which devices or automations stood out, with their times.
 
 ## Hear Them Spoken
 
@@ -41,8 +42,10 @@ Each alert is said in a short sentence, such as "Sink Lights took 9.4 seconds." 
 - **Other speakers** say it with the engine you pick under **Speak With**. With no engine set up, only voice assistants speak.
 - **Quiet Hours** keep voice quiet overnight, 22:00 to 07:00 to begin with. Events still fire.
 - **Speak each kind at most once every** sets a pause after each spoken alert. At 0, every one is spoken. When one is held back, the next adds "And 2 more since."
+- **One at a time.** An alert that comes while another is being spoken waits, and a burst is said as the newest one with "And 12 more since."
+- **One answer, one sentence.** When Device and Combined Latency both pass for the same answer, you hear "Sink Lights took 6.2 seconds, 6.1 of it the device."
 
-A voice assistant can take several seconds to speak. Latency Sentinel never alerts on its own announcements, so one alert can't set off another.
+A voice assistant can take several seconds to speak. Latency Sentinel never alerts on its own announcements, so one alert can't set off another. A speaker that hasn't finished in 30 seconds is skipped, and nothing is spoken while Home Assistant shuts down.
 
 ## Use the Events
 
@@ -67,5 +70,8 @@ actions:
 | `latency_sentinel_automations_delayed` | `entity_id`, `name`, `seconds`, `alert_floor_seconds`, `typical_seconds`, `held_by` |
 | `latency_sentinel_automations_delaying` | `entity_id`, `name`, `seconds`, `caused_by` |
 | `latency_sentinel_slow_updates` | `integration`, `name`, `state` (`slow` or `usual`), `seconds`, `usual_seconds` |
+| `latency_sentinel_test` | `speakers`, `engine` |
+
+A script that an automation calls is told through that automation, so one slow moment fires one event.
 
 Events carry names and times only, never what a command asked a device to do.
