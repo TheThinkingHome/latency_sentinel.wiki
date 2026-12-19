@@ -17,6 +17,7 @@
 - [Stalls and Why They Happen](Stalls-and-Why-They-Happen)
 - [Late Automations](Late-Automations)
 - [Slow Devices](Slow-Devices)
+- [Alerts](Alerts)
 - [The Sensors](The-Sensors)
 
 **Help**
