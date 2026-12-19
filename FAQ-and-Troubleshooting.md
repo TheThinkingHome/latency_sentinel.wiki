@@ -7,6 +7,7 @@ Quick answers to common questions.
 5. [A Device Reads "Not Timed". Is Something Wrong?](#5-a-device-reads-not-timed-is-something-wrong)
 6. [The Dashboard Didn't Show What I Just Did](#6-the-dashboard-didnt-show-what-i-just-did)
 7. [Why Doesn't It Send Notifications?](#7-why-doesnt-it-send-notifications)
+8. [An Automation Is Missing From the Automations Tab](#8-an-automation-is-missing-from-the-automations-tab)
 
 ### 1. Is Latency Sentinel Slowing My House Down?
 
@@ -35,5 +36,9 @@ The page doesn't change while you read it. Press **Refresh**, or press it twice 
 ### 7. Why Doesn't It Send Notifications?
 
 It is built to keep a record you look up when something feels slow, not to interrupt you. The [sensors](The-Sensors) let you build your own alert if you want one.
+
+### 8. An Automation Is Missing From the Automations Tab
+
+It probably has no `id`. Home Assistant keeps no trace of an automation written in YAML without one, so Latency Sentinel can't time it. The tab names each such automation. Add an `id` line and restart; see [An Automation Is Missing](Late-Automations#an-automation-is-missing).
 
 Still stuck? [Report an issue](https://github.com/TheThinkingHome/latency_sentinel/issues). See [The Diagnostics Download](The-Diagnostics-Download) for what to include.
