@@ -2,7 +2,7 @@ Latency Sentinel tells you why your smart home sometimes feels slow, and where t
 
 You walk into the hall and the light comes on at once. Then one evening the same light takes four seconds. By the time you look, everything is fast again. Was Home Assistant busy? Was the automation slow? Or was it the light itself? Latency Sentinel keeps a record of every slow moment, so you can look it up afterwards and find out.
 
-It never sends a notification. It watches quietly and keeps the record for 14 days, ready when you want it.
+It keeps the record for 14 days, ready when you want it. If you'd rather hear about a slow moment as it happens, turn on [Alerts](Alerts): an event for your automations, a voice assistant saying it out loud, or both.
 
 ## Start Here
 
