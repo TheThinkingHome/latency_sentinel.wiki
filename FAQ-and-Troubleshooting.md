@@ -6,7 +6,7 @@ Quick answers to common questions.
 4. [My Command Line Sensors Stall Every Hour. Why?](#4-my-command-line-sensors-stall-every-hour-why)
 5. [A Device Reads "Not Timed". Is Something Wrong?](#5-a-device-reads-not-timed-is-something-wrong)
 6. [The Dashboard Didn't Show What I Just Did](#6-the-dashboard-didnt-show-what-i-just-did)
-7. [Why Doesn't It Send Notifications?](#7-why-doesnt-it-send-notifications)
+7. [Can It Tell Me When Something Is Slow?](#7-can-it-tell-me-when-something-is-slow)
 8. [An Automation Is Missing From the Automations Tab](#8-an-automation-is-missing-from-the-automations-tab)
 
 ### 1. Is Latency Sentinel Slowing My House Down?
