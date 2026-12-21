@@ -37,7 +37,7 @@ The page doesn't change while you read it. Press **Refresh**, or press it twice 
 
 ### 7. Can It Tell Me When Something Is Slow?
 
-Yes. On the **Alerts** tab, tick **On** and the kinds you want, and Latency Sentinel fires an event your automations can use. Each device and automation is judged against its own usual time. See [Alerts](Alerts).
+Yes. On the **Alerts** tab, tick **On** and the kinds you want, and Latency Sentinel fires an event your automations can use. A device's time and a delayed automation are judged against their own usual time; the other kinds use a threshold you can change. See [Alerts](Alerts).
 
 ### 8. An Automation Is Missing From the Automations Tab
 
