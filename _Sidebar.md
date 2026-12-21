@@ -3,6 +3,7 @@
 **Start Here**
 - [Home](Home)
 - [Installation and Setup](Installation-and-Setup)
+- [How Latency Sentinel Works](How-Latency-Sentinel-Works)
 - [What Latency Sentinel Can and Cannot Tell You](What-Latency-Sentinel-Can-and-Cannot-Tell-You)
 
 **Set It Up**
