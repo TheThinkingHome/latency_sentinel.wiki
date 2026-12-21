@@ -4,6 +4,8 @@ A stall is a moment when Home Assistant stopped answering, for a tenth of a seco
 
 The figures at the top say how many stalls there were, how long Home Assistant was held up in all, the longest one, and how many times a person was kept waiting. Below, each stall is listed newest first, with how long it lasted and what was running. Stalls of half a second or more are shown in yellow, and a second or more in red.
 
+A long stall is the redline. Many short stalls from one cause are the odometer: they add up, and the **Causes** tab totals them.
+
 Stalls while Home Assistant starts are counted apart. Every Home Assistant is slow for a minute or two after a restart, and that isn't a fault.
 
 The chips filter the list: by length, by kind, or by what was running.
