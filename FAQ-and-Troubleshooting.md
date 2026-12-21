@@ -8,6 +8,8 @@ Quick answers to common questions.
 6. [The Dashboard Didn't Show What I Just Did](#6-the-dashboard-didnt-show-what-i-just-did)
 7. [Can It Tell Me When Something Is Slow?](#7-can-it-tell-me-when-something-is-slow)
 8. [An Automation Is Missing From the Automations Tab](#8-an-automation-is-missing-from-the-automations-tab)
+9. [Why Does My House Show More Stalls Than Someone Else's?](#9-why-does-my-house-show-more-stalls-than-someone-elses)
+10. [Should I Report the Integration a Stall Names?](#10-should-i-report-the-integration-a-stall-names)
 
 ### 1. Is Latency Sentinel Slowing My House Down?
 
@@ -40,5 +42,13 @@ Yes. On the **Alerts** tab, tick **On** and the kinds you want, and Latency Sent
 ### 8. An Automation Is Missing From the Automations Tab
 
 It probably has no `id`. Home Assistant keeps no trace of an automation written in YAML without one, so Latency Sentinel can't time it. The tab names each such automation. Add an `id` line and restart; see [An Automation Is Missing](Late-Automations#an-automation-is-missing).
+
+### 9. Why Does My House Show More Stalls Than Someone Else's?
+
+Don't compare your RPMs to your neighbor's. The same work takes longer on a Raspberry Pi than on a mini-PC, and every house runs different integrations. Compare your house to itself, before and after a change. See [Processor Budget](Processor-Budget).
+
+### 10. Should I Report the Integration a Stall Names?
+
+Not yet. Don't blame the dashboard for the heavy foot. A cause names where Home Assistant was, not always what set the work off. Check whether a template, script or automation runs every time that integration updates. See [How a Cause Is Named](How-Latency-Sentinel-Works#how-a-cause-is-named).
 
 Still stuck? [Report an issue](https://github.com/TheThinkingHome/latency_sentinel/issues). See [The Diagnostics Download](The-Diagnostics-Download) for what to include.
