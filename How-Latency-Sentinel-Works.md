@@ -41,7 +41,7 @@ It was not built to be:
 - **A benchmark.** A Pi and a mini-PC show different numbers for the same work. Compare your house to itself.
 - **Proof against an integration.** A cause says where the loop was. Check what else ran before you report it.
 
-[Alerts](Alerts) are the warning light. Each thing is judged against its own usual time, and you choose which kinds you hear about.
+[Alerts](Alerts) are the warning light. A device's time and a delayed automation are judged against their own usual time, the other kinds against a threshold you can change, and you choose which kinds you hear about.
 
 ## How to Use It
 
