@@ -8,7 +8,15 @@ On a typical house Latency Sentinel uses about 7 seconds an hour. The "Own proce
 
 ## When It Goes Over
 
-If Latency Sentinel uses more than the budget, it watches in less detail, one step at a time, until it is back under. When it has room again, it gives the detail back. Stalls are always watched; only how often it looks changes.
+Latency Sentinel works out its cost over 15 minutes. If it is over the budget, it takes one step to less detail, then waits another 15 minutes to see the effect before taking the next. The steps, in order:
+
+1. Home Assistant's history and worker threads are checked once a second while nothing is waiting, instead of at every look.
+2. Automation and script timing reads only the runs a stall touched, then pauses.
+3. Stall watching looks every 0.15 seconds, then every 0.2 seconds. It never stops.
+
+What you keep at full detail gives way last. After an hour under 70% of the budget, it takes a step back toward full detail.
+
+**Don't compare your RPMs to your neighbor's.** A Raspberry Pi 4 redlines around 3,500 RPM; a mini-PC redlines at 8,000. On a mini-PC, Latency Sentinel usually looks every 0.1 s. On a busier Pi, it may step back to 0.15 s or 0.2 s to keep its own cost tiny, and stalls shorter than a look can then be missed. Use your own house as the baseline to judge whether a change helped or hurt.
 
 **Keep at Full Detail** chooses what keeps its full detail longest: "Stalls", "Automation and script timing", or both. Anything not ticked gives way first.
 
