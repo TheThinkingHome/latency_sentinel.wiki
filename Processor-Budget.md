@@ -12,19 +12,22 @@ Latency Sentinel works out its cost over 15 minutes. If it is over the budget, i
 
 1. Home Assistant's history and worker threads are checked once a second while nothing is waiting, instead of at every look.
 2. Automation and script timing reads only the runs a stall touched, then pauses.
-3. Stall watching looks every 0.15 seconds, then every 0.2 seconds. It never stops.
+3. The stall outline is sampled instead of timed, then not kept. See [Each Step Inside a Stall](Each-Step-Inside-a-Stall).
+4. Stall watching looks every 0.15 seconds, then every 0.2 seconds. It never stops.
 
-What you keep at full detail gives way last. After an hour under 70% of the budget, it takes a step back toward full detail.
+These are the steps in their usual order. What you keep at full detail moves to the end. After an hour under 70% of the budget, it takes a step back toward full detail.
 
 **Don't compare your RPMs to your neighbor's.** A Raspberry Pi 4 redlines around 3,500 RPM; a mini-PC redlines at 8,000. On a mini-PC, Latency Sentinel usually looks every 0.1 s. On a busier Pi, it may step back to 0.15 s or 0.2 s to keep its own cost tiny, and stalls shorter than a look can then be missed. Use your own house as the baseline to judge whether a change helped or hurt.
 
-**Keep at Full Detail** chooses what keeps its full detail longest: "Stalls", "Automation and script timing", or both. Anything not ticked gives way first.
+**Keep at Full Detail** chooses what keeps its full detail longest: "Stalls", "Automation and script timing" and "Stall outline". Stalls and automation timing start ticked, the outline doesn't, so the outline is the first to save processor time. Anything not ticked gives way first.
+
+**Stall Outline** switches the outline off altogether. Off, it costs nothing and has no steps in the list above.
 
 ## Changing It
 
 1. Open the Latency Sentinel page in the sidebar.
 2. Select **⋮**, then **Settings**, and open **Processor Budget**.
-3. Change **Processor Time Budget**, tick what to keep at full detail, and select **Save**.
+3. Change **Processor Time Budget**, tick what to keep at full detail, switch **Stall Outline** on or off, and select **Save**.
 
 The same settings are under **Settings > Devices & services > Latency Sentinel > Configure**.
 
