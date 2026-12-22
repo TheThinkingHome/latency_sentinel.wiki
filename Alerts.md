@@ -18,13 +18,13 @@ Everything starts off. Alerts are held back while Home Assistant restarts or mak
 - **Home Assistant Latency:** Home Assistant froze, and everything waited.
 - **Automations & Scripts Delayed:** an automation or script took longer than its usual time.
 - **Automations & Scripts Delaying Others:** one of its steps froze Home Assistant.
-- **Slow Updates:** an integration's updates turned slow, with how slow. When they're back to their usual pace, the event fires again, but nothing is said aloud.
+- **Slow Updates:** an integration's update took longer than the time between its updates. The alert says how long it took. When its updates are back to their usual pace, the event fires again, but nothing is said aloud.
 
 ## Each Device Gets Its Own Alert Floor
 
 A blind that takes 2.2 seconds every time is fine. A light that takes 2.2 seconds is not. So for Device Latency, Combined Latency and Automations & Scripts Delayed, each device, automation and script has its own **alert floor**, set from what it did yesterday. The odd slow times are left out, so they don't count as normal. A device used fewer than 10 times yesterday is set from its last seven days. A new one waits until it has 10 times before it can alert.
 
-The floor is its longest normal time plus a grace. A fast one gets a grace many times its own time, and a slow one a grace only a little longer, just as Device Sentinel's freeze window does. A light control that takes a hundredth of a second alerts only past about half a second. An automation that takes a moment when it has nothing to do, and 14 seconds when it speaks, alerts past its 14 seconds and a grace, not past 48 minutes.
+The floor is its longest normal time plus a grace. A fast one gets a grace many times its own time. The slower it is, the smaller its grace is beside its own time, just as Device Sentinel's freeze window does. A light control that takes a hundredth of a second alerts only past about half a second. An automation whose longest normal run is 14 seconds alerts past about 26, and a blind that takes 2.2 seconds alerts past about 4.
 
 **Set the graces** under **⋮ > Settings > Alert Floors**, or on Configure: "Automations Delta Low" and "Automations Delta High", "Devices Delta Low" and "Devices Delta High". Delta Low is the grace for the fastest, Delta High for the slowest, and the ones in between fall on a curve between them. If you know Device Sentinel's freeze deltas, these work the same way. The floors are worked out again as soon as you save.
 
@@ -32,7 +32,7 @@ The row tells you yesterday's range, for example "Yesterday your devices took 0.
 
 The box beside **Event** moves every alert floor of that kind by a percentage. 0% already leaves out normal latency, so be conservative. 10% raises a light's floor of 0.55 seconds to 0.61, and -10% lowers it to 0.50. Whatever you set, no floor goes below the bottom of the device's normal range, or below 0.2 seconds. The percentage moves the floors up or down; the deltas change how much room each one gets.
 
-For the other kinds, the box is a number of seconds, because no wait at all is normal there.
+For Command Latency, Home Assistant Latency and Automations & Scripts Delaying Others, the box is a number of seconds, because no wait at all is normal there. Slow Updates has no box: an update is slow when it takes longer than its own interval, or 10 seconds when it has none.
 
 ## See What It Would Cost
 
@@ -73,7 +73,7 @@ actions:
 | `latency_sentinel_home_assistant_latency` | `seconds`, `caused_by` |
 | `latency_sentinel_automations_delayed` | `entity_id`, `name`, `seconds`, `alert_floor_seconds`, `typical_seconds`, `held_by` |
 | `latency_sentinel_automations_delaying` | `entity_id`, `name`, `seconds`, `caused_by` |
-| `latency_sentinel_slow_updates` | `integration`, `name`, `state` (`slow` or `usual`), `seconds`, `usual_seconds` |
+| `latency_sentinel_slow_updates` | `integration`, `name`, `state` (`slow` or `usual`), `seconds`, `usual_seconds`, `interval_seconds`. With `usual`, `slow_updates` is how many were slow and `seconds` the longest of them |
 | `latency_sentinel_test` | `speakers`, `engine` |
 
 A script that an automation calls is told through that automation, so one slow moment fires one event.
