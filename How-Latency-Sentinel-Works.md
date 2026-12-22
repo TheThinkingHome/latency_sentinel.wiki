@@ -17,7 +17,7 @@ On a machine that is short of time, the [processor budget](Processor-Budget) can
 
 While a stall lasts, Latency Sentinel takes snapshots of the loop's stack: the first at the second look, then one a second, up to five. The cause is the innermost integration on the stack. The reason, such as "rendering a template" or "starting a process", comes from the library the code was in. Where it can, it adds the entity or action being worked on.
 
-So a cause names **where** the loop was, not always **who** set the work off. When ESPHome or MQTT delivers an update, Home Assistant saves the new state and runs everything listening for it inside that update: template sensors re-render, triggers fire. A slow template that reacts to an ESPHome sensor is counted under ESPHome, with "rendering a template" as its reason. Open **Details** on the stall to see the code that was running.
+So a cause names **where** the loop was, not always **who** set the work off. When ESPHome or MQTT delivers an update, Home Assistant saves the new state and runs everything listening for it inside that update: template sensors re-render, triggers fire. A slow template that reacts to an ESPHome sensor is counted under ESPHome, with "rendering a template" as its reason. Open **Details** on the stall: **Each Step Inside It** names the template and how long it took. See [Each Step Inside a Stall](Each-Step-Inside-a-Stall).
 
 **Don't blame the dashboard for the heavy foot.** Before you report an integration, check whether a template, script or automation runs every time that integration updates.
 
@@ -26,6 +26,7 @@ So a cause names **where** the loop was, not always **who** set the work off. Wh
 - **Automations and scripts,** step by step, from trigger to finish, and whether a stall held a run up or the run caused the stall. See [Late Automations](Late-Automations).
 - **Commands to devices,** until they leave Home Assistant. The device's own time comes from [Device Sentinel](Working-With-Device-Sentinel). See [Slow Devices](Slow-Devices).
 - **Integration updates,** against each one's own interval. An update that fails, or takes longer than its interval, is listed.
+- **Each step inside a stall:** each state saved, template rendered, automation set off and script step that held Home Assistant for 1 ms or more. Timing them adds well under a microsecond each.
 
 ## What It Reads
 
