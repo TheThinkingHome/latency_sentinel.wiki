@@ -4,7 +4,7 @@ The **Automations** tab shows how long each automation and script took, and whic
 
 Each automation is listed with its runs in the period, how many were held up, how many held others up, its usual time and its slowest. A script an automation called is listed under its own name, with which automation called it.
 
-Times leave out any delay or wait you wrote into the automation on purpose. A five-minute delay before the hall light turns off doesn't make the automation slow.
+Times leave out any delay or wait you wrote into the automation on purpose. A five-minute delay before the hall light turns off doesn't make the automation slow. Speaking an announcement is left out the same way, by text-to-speech or a voice assistant, so an automation that talks isn't late for talking.
 
 ## A Run Held Up
 
