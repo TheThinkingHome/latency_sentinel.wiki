@@ -42,13 +42,13 @@ It was not built to be:
 - **A benchmark.** A Pi and a mini-PC show different numbers for the same work. Compare your house to itself.
 - **Proof against an integration.** A cause says where the loop was. Check what else ran before you report it.
 
-[Alerts](Alerts) are the warning light. A device's time and a delayed automation are judged against their own usual time, the other kinds against a threshold you can change, and you choose which kinds you hear about.
+[Alerts](Alerts) are the warning light. A device's time and a delayed automation are judged against their own usual time, an integration's updates against their own interval, and the other kinds against a threshold you can change, and you choose which kinds you hear about.
 
 ## How to Use It
 
 1. Let it watch for a full day.
 2. Open **Causes**. This is the odometer: the total each cause held Home Assistant up, biggest first.
 3. Open **Stalls** and filter for the longest. This is the redline: the stalls someone could feel.
-4. Press **Details** on one to see what was running.
+4. Press the time of one to open it on **Details** and see what was running.
 5. Change one thing: a scan interval, a template, an integration you don't use.
 6. Compare the next day with the day before.
