@@ -33,7 +33,7 @@ Backups, restarts, reloads and updates are listed among the stalls, so a stall d
 
 ## Details
 
-Press **Details** on a stall to see it in full: what was running, what it was working on, why, and the automations it held up.
+Press a stall's time to see it in full on **Details**: what was running, what it was working on, why, and the automations it held up.
 
 ## Felt or Not
 
