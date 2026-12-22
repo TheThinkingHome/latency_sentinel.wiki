@@ -15,7 +15,7 @@ To change it, open the Latency Sentinel page in the sidebar, select **⋮** then
 
 ## Where It Lives
 
-In a `latency_sentinel` folder inside your Home Assistant configuration folder, apart from Home Assistant's own history. Fourteen busy days take a few megabytes.
+In a `latency_sentinel` folder inside your Home Assistant configuration folder, apart from Home Assistant's own history. Most of it is automation runs: a busy house with about 2,400 runs a day uses about 26 MB for 14 days.
 
 ## After a Restart
 
