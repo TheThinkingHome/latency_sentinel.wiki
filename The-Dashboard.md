@@ -12,7 +12,7 @@ The row under the tabs chooses what you look at. **Back** and **Forward** step a
 - **Automations:** each automation's runs, the ones held up, and what held them. See [Late Automations](Late-Automations).
 - **Devices:** every device that got a command, and how long each took. See [Slow Devices](Slow-Devices).
 - **Details:** one stall in full, down to each step inside it. See [Each Step Inside a Stall](Each-Step-Inside-a-Stall).
-- **Alerts:** which kinds of slowness fire an event for your automations. See [Alerts](Alerts).
+- **Alerts:** which kinds of slowness fire an event for your automations, are said out loud, or both. See [Alerts](Alerts).
 
 ## Find, Sort and Follow a Link
 
