@@ -7,12 +7,19 @@ The row under the tabs chooses what you look at. **Back** and **Forward** step a
 ## The Tabs
 
 - **Stalls:** each time Home Assistant stopped answering, with why, and what else happened in between. See [Stalls and Why They Happen](Stalls-and-Why-They-Happen).
-- **Causes:** the odometer. Each cause's total time holding Home Assistant up, biggest first. A 0.2 s stall every two seconds won't look dramatic on its own, but it burns hours a day, and here it rises to the top. See [How a Cause Is Named](How-Latency-Sentinel-Works#how-a-cause-is-named).
+- **Causes:** the odometer. Each cause's total time holding Home Assistant up, biggest first. A 0.2 s stall every two seconds won't look dramatic on its own, but it burns hours a day, and here it rises to the top. **Where the Time Went** splits each cause into templates, states saved, automations and scripts, and its own code. See [How a Cause Is Named](How-Latency-Sentinel-Works#how-a-cause-is-named).
 - **When:** the day hour by hour, so a slowdown that comes at the same time each day stands out.
 - **Automations:** each automation's runs, the ones held up, and what held them. See [Late Automations](Late-Automations).
 - **Devices:** every device that got a command, and how long each took. See [Slow Devices](Slow-Devices).
-- **Details:** one stall in full, down to what was running at the time.
+- **Details:** one stall in full, down to each step inside it. See [Each Step Inside a Stall](Each-Step-Inside-a-Stall).
 - **Alerts:** which kinds of slowness fire an event for your automations. See [Alerts](Alerts).
+
+## Find, Sort and Follow a Link
+
+- **Find:** the Automations and Devices tabs each have a box above their tables. Type part of a name, or an entity ID, and the tab narrows as you type. Capitals and accents don't matter.
+- **Sort:** a heading with a faint ↕ beside it sorts. Press it for the most first, and again to turn it around.
+- **Links:** in a command's line, the entity opens that device on **Devices**, and the automation that sent it opens it on **Automations**.
+- **The figures on Stalls:** the count shows every stall, **Time Held Up** opens **Causes**, **Longest Stall** opens that stall, and **Felt by Someone** shows only what someone may have noticed. Press its **✕** chip to see everything again.
 
 ## Refresh and Live
 
@@ -26,6 +33,6 @@ Live is handy when you're testing: press a switch, run an automation, and see it
 
 - **Monitoring** and **Automation Timing** say whether it is watching, and how closely. See [The Monitoring Switch](The-Monitoring-Switch).
 - **Latency Sentinel's Own Cost** shows how much of its [processor budget](Processor-Budget) it is using.
-- **⋮ then Settings** opens its settings on the page: how often it writes to disk and its processor budget. Open a heading, change what you want, and select **Save**.
+- **⋮ then Settings** opens its settings on the page: how often it writes to disk, its processor budget and its alert floors. Open a heading, change what you want, and select **Save**.
 
 Times use your own Home Assistant profile: a 12-hour or 24-hour clock, and your date order. The time zone is always Home Assistant's own.
