@@ -15,6 +15,7 @@
 **Day to Day**
 - [The Dashboard](The-Dashboard)
 - [Looking Up a Slow Moment](Looking-Up-a-Slow-Moment)
+- [Each Step Inside a Stall](Each-Step-Inside-a-Stall)
 - [Stalls and Why They Happen](Stalls-and-Why-They-Happen)
 - [Late Automations](Late-Automations)
 - [Slow Devices](Slow-Devices)
