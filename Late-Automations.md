@@ -13,7 +13,7 @@ Below the list, **Held-Up and Holding Runs** lists each run that a stall touched
 - **Its stages:** conditions, actions, and any time it was waiting on purpose.
 - **Its slowest steps,** named as Home Assistant's trace names them.
 - **Set off by:** what triggered it, in Home Assistant's own words, such as `state of binary_sensor.hall_motion`.
-- **Held By:** each stall that held it, with whose it was, what it was working on, why, how many seconds, and the step the automation was on. Holds shorter than a hundredth of a second are left out.
+- **Held By:** each stall that held it, with whose it was, what it was working on, why, how many seconds, and the step the automation was on. A stall that held it for less than a hundredth of a second didn't hold it up, and isn't counted.
 
 ## Held Up, or Holding Up
 
