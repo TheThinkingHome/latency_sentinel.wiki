@@ -7,7 +7,7 @@ The row under the tabs chooses what you look at. **Back** and **Forward** step a
 ## The Tabs
 
 - **Stalls:** each time Home Assistant stopped answering, with why, and what else happened in between. See [Stalls and Why They Happen](Stalls-and-Why-They-Happen).
-- **Causes:** the odometer. Each cause's total time holding Home Assistant up, biggest first. A 0.2 s stall every two seconds won't look dramatic on its own, but it burns hours a day, and here it rises to the top. **Where the Time Went** splits each cause into templates, states saved, automations and scripts, and its own code. See [How a Cause Is Named](How-Latency-Sentinel-Works#how-a-cause-is-named).
+- **Causes:** the odometer. Each cause's total time holding Home Assistant up, biggest first. A 0.2 s stall every two seconds won't look dramatic on its own, but it burns hours a day, and here it rises to the top. **Where the Time Went** splits each cause into templates, states saved, automations and scripts, garbage collection, and its own code. See [How a Cause Is Named](How-Latency-Sentinel-Works#how-a-cause-is-named).
 - **When:** the day hour by hour, so a slowdown that comes at the same time each day stands out.
 - **Automations:** each automation's runs, the ones held up, and what held them. See [Late Automations](Late-Automations).
 - **Devices:** every device that got a command, and how long each took. See [Slow Devices](Slow-Devices).
