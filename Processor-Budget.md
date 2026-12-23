@@ -8,20 +8,23 @@ On a typical house Latency Sentinel uses about 7 seconds an hour. The "Own proce
 
 ## When It Goes Over
 
-Latency Sentinel works out its cost over 15 minutes. If it is over the budget, it takes one step to less detail, then waits another 15 minutes to see the effect before taking the next. The steps, in order:
+Latency Sentinel works out its cost over 15 minutes. If it is over the budget, it takes one step to less detail, then waits another 15 minutes to see the effect before taking the next. The first step is always the same:
 
-1. Home Assistant's history and worker threads are checked once a second while nothing is waiting, instead of at every look.
-2. The stall outline is sampled instead of timed, then not kept. See [Each Step Inside a Stall](Each-Step-Inside-a-Stall).
-3. Automation and script timing reads only the runs a stall touched, then pauses.
-4. Stall watching looks every 0.15 seconds, then every 0.2 seconds. It never stops.
+- Home Assistant's history and worker threads are checked once a second while nothing is waiting, instead of at every look.
 
-This is the order with the settings as they start. Tick **Stall outline** under **Keep at Full Detail** and steps 2 and 3 change places. Anything you untick there gives way before what is still ticked. After an hour under 70% of the budget, it takes a step back toward full detail.
+After that it gives up what saves the most on your house, one step at a time:
+
+- Automation and script timing reads only the runs a stall touched, then pauses. On a house with many automations this is usually first.
+- Stall watching looks every 0.15 seconds, then every 0.2 seconds. It never stops.
+- The stall outline is sampled instead of timed, then not kept. See [Each Step Inside a Stall](Each-Step-Inside-a-Stall). It costs so little that it is usually last.
+
+After an hour under 70% of the budget, it takes back the last step it gave up. **Details** lists each step under **Budget Steps**.
 
 **Don't compare your RPMs to your neighbor's.** A Raspberry Pi 4 redlines around 3,500 RPM; a mini-PC redlines at 8,000. On a mini-PC, Latency Sentinel usually looks every 0.1 s. On a busier Pi, it may step back to 0.15 s or 0.2 s to keep its own cost tiny, and stalls shorter than a look can then be missed. Use your own house as the baseline to judge whether a change helped or hurt.
 
-**Keep at Full Detail** chooses what keeps its full detail longest: "Stalls", "Automation and script timing" and "Stall outline". Stalls and automation timing start ticked, the outline doesn't, so the outline is the first to save processor time. Anything not ticked gives way first.
+**Keep at Full Detail** chooses what keeps its full detail longest: "Stalls", "Automation and script timing" and "Stall outline". The first two start ticked. Anything not ticked gives way before anything ticked, unless giving it up would save almost nothing.
 
-**Stall Outline** switches the outline off altogether. Off, it costs nothing and has no steps in the list above.
+**Stall Outline** switches the outline off altogether. Off, it costs nothing and no stall has steps.
 
 ## Changing It
 
