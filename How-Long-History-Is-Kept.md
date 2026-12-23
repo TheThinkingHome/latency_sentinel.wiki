@@ -17,6 +17,12 @@ To change it, open the Latency Sentinel page in the sidebar, select **⋮** then
 
 In a `latency_sentinel` folder inside your Home Assistant configuration folder, apart from Home Assistant's own history. Most of it is automation runs: a busy house with about 2,400 runs a day uses about 26 MB for 14 days.
 
+Once a week, just after midnight, Latency Sentinel tidies the file. If a busy spell has left a fifth of it or more empty, the file is made smaller.
+
 ## After a Restart
 
 Everything kept comes back. Today's counts carry on from where they were, so a restart in the middle of the day doesn't start the day again.
+
+## If You Go Back to an Older Version
+
+Your history is kept, as far back as 0.0.9. Go back further and the older version can't read the file: it sets it aside in the same folder and starts a new one.
