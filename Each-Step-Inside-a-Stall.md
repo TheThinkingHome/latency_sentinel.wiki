@@ -10,7 +10,7 @@ The stall sits at the top. Underneath, each step that ran inside it appears unde
 | Row | What it means |
 |---|---|
 | **State saved: Boiler tank** | An entity's new state was saved, and everything listening for it ran. |
-| **Template rendered for Connected ESP** | A template sensor, template trigger, or condition rendered. |
+| **Template rendered for Connected ESP** | A template sensor, template trigger, or condition rendered. A template on a dashboard card reads "an open dashboard". |
 | **Automation set off: Porch lights** | An automation's trigger and conditions ran. |
 | **Script step: Porch lights, step 2: light.turn_on** | One step of an automation's actions or a script. |
 | **Python's garbage collection** | Python stopped to clear out memory while this ran. Nobody is to blame. See the [FAQ](FAQ-and-Troubleshooting#3-what-is-garbage-collection). |
