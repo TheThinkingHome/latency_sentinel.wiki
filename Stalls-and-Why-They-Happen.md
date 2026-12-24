@@ -29,6 +29,8 @@ Each stall explains, in plain words, what the integration was doing:
 
 Where it can, the stall also names what it was working on, such as "on Garage temperature", so you know which sensor or action to check. It reads only names, never commands or settings, which can hold a password.
 
+**Home Assistant paused** means nothing in Home Assistant was working at all. Most often the computer was too busy with other programs, or other virtual machines, to give it any time. An integration that locks everything while it waits on a disk looks the same. Check the computer first.
+
 Backups, restarts, reloads, and updates are listed right among the stalls, so a stall during one is easy to spot. A stall that came while one of Home Assistant's own backups ran is marked "during a backup": a backup reads the whole disk, so anything waiting on the disk slows down.
 
 ## Details
