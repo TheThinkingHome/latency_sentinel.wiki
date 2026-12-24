@@ -16,7 +16,7 @@ Latency Sentinel watches Home Assistant itself. It tells you when Home Assistant
 - **Who set off the work it names.** A cause names the integration the loop was in, not always what triggered it. A template reacting to an ESPHome sensor gets counted under ESPHome. See [How a Cause Is Named](How-Latency-Sentinel-Works#how-a-cause-is-named).
 - **Why your network or a hub is slow.** A sluggish Zigbee mesh, a busy Wi-Fi network, or a cloud service shows up only as a slow device answer, not a reason.
 - **What a command carried.** It keeps only names: the light, the action, the automation. Never a brightness, a color, a code, or a password.
-- **What another program on your server was doing.** If something outside Home Assistant slows the whole machine down, you'll see Home Assistant's stalls, not the other program's name.
+- **What another program on your server was doing.** If something outside Home Assistant slows the whole machine down, you'll see Home Assistant's stalls, not the other program's name. When Home Assistant got no processor time at all, the stall reads "Home Assistant paused".
 
 ## How Short a Stall It Notices
 
