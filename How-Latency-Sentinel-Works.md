@@ -19,6 +19,8 @@ While a stall lasts, Latency Sentinel takes snapshots of the loop's stack: the f
 
 So a cause names **where** the loop was, not always **who** kicked off the work. When ESPHome or MQTT sends an update, Home Assistant saves the new state and runs anything listening for it right inside that update: template sensors re-render, and triggers fire. A slow template reacting to an ESPHome sensor gets counted under ESPHome, with "rendering a template" as its reason. Open **Details** on the stall, and **Each Step Inside It** will name the template and show how long it took. See [Each Step Inside a Stall](Each-Step-Inside-a-Stall).
 
+When Python's garbage collection took half of a stall or more, that's the cause, and the integration it interrupted is only named beside it. See [Garbage Collection](Garbage-Collection).
+
 **Don't blame the dashboard for the heavy foot.** Before you report an integration, check whether a template, script, or automation runs each time that integration updates.
 
 ## What It Times
