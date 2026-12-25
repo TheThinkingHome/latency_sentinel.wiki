@@ -22,7 +22,7 @@ Home Assistant is always busy for a minute or two after startup, loading integra
 
 ### 3. What Is "Garbage Collection"?
 
-Python, which Home Assistant runs on, pauses from time to time to clear out memory it doesn't need, and all of Home Assistant waits until it finishes. That's garbage collection. Short ones are normal. Long ones that happen often can mean an integration is holding on to a lot of data.
+Python, which Home Assistant runs on, pauses from time to time to clear out memory it doesn't need, and all of Home Assistant waits until it finishes. Short ones are normal. The more Home Assistant keeps in memory, the longer they take. [Garbage Collection](Garbage-Collection) shows you how to tell if yours are too long, and how to shorten them.
 
 ### 4. My Command Line Sensors Stall Every Hour. Why?
 
