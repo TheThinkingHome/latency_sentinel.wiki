@@ -13,9 +13,9 @@ The stall sits at the top. Underneath, each step that ran inside it appears unde
 | **Template rendered for Connected ESP** | A template sensor, template trigger, or condition rendered. A template on a dashboard card reads "an open dashboard". |
 | **Automation set off: Porch lights** | An automation's trigger and conditions ran. |
 | **Script step: Porch lights, step 2: light.turn_on** | One step of an automation's actions or a script. |
-| **Python's garbage collection** | Python stopped to clear out memory while this ran. Nobody is to blame. See the [FAQ](FAQ-and-Troubleshooting#3-what-is-garbage-collection). |
+| **Python's garbage collection** | Python stopped to clear out memory while this ran. Nobody is to blame. See [Garbage Collection](Garbage-Collection). |
 | **110 more: states saved** | Steps too many or too short to list, added up: how many, and how long together. |
-| **Its own code** | The time no step accounts for: the integration's own work. |
+| **Its own code** | The time no step accounts for: the integration's own work. On a stall named for garbage collection, it carries the name of whoever was running: "ESPHome's own code". |
 | **Not attributed** | The first moment of the stall, before it was noticed. |
 
 Times under a second are in milliseconds. The 40 longest steps are listed; the rest get rolled into the rows that say how many more.
