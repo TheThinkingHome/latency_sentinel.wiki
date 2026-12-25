@@ -29,6 +29,8 @@ Each stall explains, in plain words, what the integration was doing:
 
 Where it can, the stall also names what it was working on, such as "on Garage temperature", so you know which sensor or action to check. It reads only names, never commands or settings, which can hold a password.
 
+**Python, garbage collection** means Python stopped everything to clear out memory, and that took half of the stall or more. The integration named beside it, as in "while ESPHome was running", only happened to be busy at the time. See [Garbage Collection](Garbage-Collection) for how to make them shorter.
+
 **Home Assistant paused** means nothing in Home Assistant was working at all. Most often the computer was too busy with other programs, or other virtual machines, to give it any time. An integration that locks everything while it waits on a disk looks the same. Check the computer first.
 
 Backups, restarts, reloads, and updates are listed right among the stalls, so a stall during one is easy to spot. A stall that came while one of Home Assistant's own backups ran is marked "during a backup": a backup reads the whole disk, so anything waiting on the disk slows down.
@@ -36,6 +38,8 @@ Backups, restarts, reloads, and updates are listed right among the stalls, so a 
 ## Details
 
 Press a stall's time to see it in full on **Details**: what was running, what it was working on, why, and the automations it held up.
+
+When work was piling up, **Whose Work Was Waiting** lists the three sources with the most, then the rest together as "Other sources". "Not counted" joined the line later, or stood too far back in it. Together they add up to the most that was waiting.
 
 ## Felt or Not
 
