@@ -17,6 +17,7 @@
 - [Looking Up a Slow Moment](Looking-Up-a-Slow-Moment)
 - [Each Step Inside a Stall](Each-Step-Inside-a-Stall)
 - [Stalls and Why They Happen](Stalls-and-Why-They-Happen)
+- [Garbage Collection](Garbage-Collection)
 - [Late Automations](Late-Automations)
 - [Slow Devices](Slow-Devices)
 - [Alerts](Alerts)
